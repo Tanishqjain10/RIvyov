@@ -54,9 +54,6 @@ class ProductViewSet(viewsets.ModelViewSet):
         return ProductSerializer
 
     def get_permissions(self):
-        """Restrict write operations to admin users."""
-        if self.action in ("create", "update", "partial_update", "destroy"):
-            return [IsAdminUser()]
         return [IsAuthenticated()]
 
     def get_queryset(self) -> QuerySet[Product]:
